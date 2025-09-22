@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Maternal Risk Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #555;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        input[type="submit"] {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Maternal Risk Prediction Tool</h2>
+        <form method="POST">
+            <label>Age:</label>
+            <input type="number" name="age" required>
+
+            <label>BMI:</label>
+            <input type="number" step="0.1" name="bmi" required>
+
+            <label>Parity (number of previous pregnancies):</label>
+            <input type="number" name="parity" required>
+
+            <label>Blood Pressure (systolic):</label>
+            <input type="number" name="bp" required>
+
+            <label>Hypertension History (0 = No, 1 = Yes):</label>
+            <input type="number" name="hypertension" min="0" max="1" required>
+
+            <label>Diabetes History (0 = No, 1 = Yes):</label>
+            <input type="number" name="diabetes" min="0" max="1" required>
+
+            <input type="submit" value="Predict Risk">
+        </form>
+
+        {% if risk_message %}
+            <div class="result">
+                <p>{{ risk_message }}</p>
+                <p>Probability: {{ probability | round(2) }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
